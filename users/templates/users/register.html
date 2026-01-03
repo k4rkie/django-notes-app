@@ -1,0 +1,7 @@
+{% extends 'base/base.html' %} {% block content %}
+<h1>Register a user</h1>
+<form class="form-with-validation" method="post">
+  {% csrf_token %} {{form}}
+  <button class="form-submit">Register</button>
+</form>
+{% endblock %}

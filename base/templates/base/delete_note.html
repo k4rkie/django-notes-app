@@ -1,0 +1,10 @@
+{% extends 'base/base.html' %} {% block content %}
+<div class="del_confirm_card">
+  <p>Are you sure you want to delete {{ note.title }}?</p>
+  <form action="" method="post">
+    {% csrf_token %}
+    <button type="submit">Yes</button>
+  </form>
+  <button type="button"><a href="{% url 'notes' %}">No</a></button>
+</div>
+{% endblock %}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %} Base {% endblock %}</title>
+    <style>
+      body {
+        font-family: "FiraCode Nerd Font";
+        background-color: #080808;
+        color: whitesmoke;
+      }
+      .notes_warning {
+        text-align: center;
+      }
+      a {
+        text-decoration: none;
+        color: whitesmoke;
+      }
+      li {
+        list-style-type: none;
+      }
+      textarea {
+        vertical-align: top;
+      }
+      .page_logo {
+        font-size: 2rem;
+        font-weight: bold;
+      }
+      .note_card {
+        padding: 8px;
+        margin: 10px;
+        border: 2px solid whitesmoke;
+        border-radius: 10px;
+        position: relative;
+      }
+      nav,
+      ul {
+        margin: 0 2rem;
+        display: flex;
+        align-self: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+      .create_btn {
+        background-color: purple;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 8px;
+      }
+      .note_ctrl_btns {
+        display: flex;
+        align-items: center;
+        color: whitesmoke;
+        width: 50x;
+        gap: 30px;
+        position: absolute;
+        top: 10px;
+        right: 20px;
+      }
+      button a {
+        color: #080808;
+      }
+      .del_confirm_card {
+        padding: 10px;
+        border-radius: 8px;
+        width: 50%;
+        border: 2px solid whitesmoke;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+      .del_confirm_card button {
+        display: inline;
+      }
+      .form-with-validation {
+        font-size: 1rem;
+        padding: 1rem;
+        display: flex;
+        flex-flow: column;
+        gap: 1rem;
+      }
+
+      .form-with-validation div {
+        display: flex;
+        flex-flow: column;
+        gap: 0.5rem;
+      }
+
+      .form-with-validation input {
+        padding: 0.25rem;
+        max-width: 300px;
+      }
+      .form-submit {
+        padding: 0.5rem;
+        border-radius: 10px;
+        width: 125px;
+      }
+      helptext {
+        font-size: 1rem;
+        margin-left: 1rem;
+      }
+
+      .helptext ul {
+        list-style-type: none;
+      }
+
+      .errorlist {
+        color: #f00;
+        margin-left: 2rem;
+      }
+
+      .errorlist li::marker {
+        content: "🚨 ";
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <p class="page_logo"><a href="{% url 'notes' %}"> AllNotes</a></p>
+        <ul>
+          {% if user.is_authenticated %} 
+          <li>
+            <a href="{% url 'create_note' %}" class="create_btn">Create</a>
+          </li>
+          <li>
+             <form action="{% url "logout" %}" method="post">
+              {% csrf_token %}
+              <button title="Logout">
+                󰍃 Logout
+              </button>
+             </form>
+          </li>
+          <li>
+            <a href=""> {{user.username}}</a>
+          </li>
+          {% else %}
+          <li>
+            <a href="{% url 'login' %}" class="">󰍂 Login</a>
+          </li>
+          <li>
+            <a href="{% url 'register' %}" class="">SignUp</a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+      <hr />
+    </header>
+    <main>
+      <section>
+        {% block content %}
+        <!--Content goes here!! -->> {% endblock %}
+      </section>
+    </main>
+  </body>
+</html>

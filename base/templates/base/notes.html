@@ -1,0 +1,25 @@
+{% extends 'base/base.html' %} {% block content %} {% if notes %}
+<h1>Notes</h1>
+<p>Here are all your creates notes:</p>
+{% for note in notes %}
+<div class="note_card">
+  <h2>{{ note.title }}</h2>
+  <p>{{ note.body }}</p>
+  <div class="note_ctrl_btns">
+    <div class="edit-btn">
+      <a href="{% url 'edit_note' note.id %}" title="Edit">  </a>
+    </div>
+    <div class="delete-btn">
+      <a href="{% url 'delete_note' note.id %}" title="Delete">  </a>
+    </div>
+  </div>
+</div>
+{% endfor %} {% else %} {% if user.is_authenticated %}
+<p class="notes_warning">
+  You currently have no notes. Create new notes to see them here!!
+</p>
+{% else %}
+<p class="notes_warning">
+  Your are not Logged up!! Login/Register to start creating notes.
+</p>
+{% endif %} {% endif %} {% endblock %}
